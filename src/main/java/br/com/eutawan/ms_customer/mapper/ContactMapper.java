@@ -11,6 +11,6 @@ public interface ContactMapper {
 
     Contact dtoToEntity(ContactDTO dto);
 
-    ContactDTO dtoToDTO(Contact contact);
+    ContactDTO entityToDTO(Contact contact);
 
 }

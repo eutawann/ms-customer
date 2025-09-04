@@ -1,5 +1,6 @@
 package br.com.eutawan.ms_customer.dto;
 
+import jakarta.validation.Valid;
 import jakarta.validation.constraints.Email;
 import jakarta.validation.constraints.NotBlank;
 import jakarta.validation.constraints.Size;
@@ -24,8 +25,11 @@ public class CustomerDTO {
     @Email(message = "email not valid")
     private String email;
 
+    @Valid
     private ContactDTO contactDTO;
 
     private Set<PetDTO> petDTO;
+
+    private boolean isActive;
 
 }

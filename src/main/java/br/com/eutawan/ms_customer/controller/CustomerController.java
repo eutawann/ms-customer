@@ -1,7 +1,10 @@
 package br.com.eutawan.ms_customer.controller;
+import br.com.eutawan.ms_customer.client.dto.ProductClient;
+import br.com.eutawan.ms_customer.client.dto.ProductDTO;
 import br.com.eutawan.ms_customer.dto.CustomerDTO;
 import br.com.eutawan.ms_customer.dto.ResponseDTO;
 import br.com.eutawan.ms_customer.service.CustomerService;
+import br.com.eutawan.ms_customer.service.ProductClientService;
 import jakarta.validation.Valid;
 import lombok.RequiredArgsConstructor;
 import org.springframework.data.domain.Page;
@@ -19,6 +22,7 @@ import static br.com.eutawan.ms_customer.constants.CustomerConstants.CUSTOMER_20
 public class CustomerController {
 
     private final CustomerService customerService;
+    private final ProductClientService productClientService;
 
 
     @PostMapping("/create")
@@ -35,6 +39,11 @@ public class CustomerController {
     @GetMapping("findAll")
     public Page<CustomerDTO> findAll(Pageable pageable) {
         return customerService.findAll(pageable);
+    }
+
+    @GetMapping("/{id}")
+    public ProductDTO getProductById(@PathVariable Long id) {
+        return productClientService.getProductById(id);
     }
 
 }
